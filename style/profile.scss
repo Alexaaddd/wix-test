@@ -1,0 +1,189 @@
+.cardpage{
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 5vh 4vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    background-color: rgb(1, 1, 47);
+
+    .card{
+        position: relative;
+        overflow: hidden;
+        width: clamp(16rem, 80%, 22rem);
+        padding: clamp(0.15rem, 0.4vw, 0.25rem);
+        background-color: darkblue;
+        border-radius: clamp(0.6rem, 1.5vw, 1rem);
+        box-shadow: 0 0 2rem rgba(0, 255, 255, 0.4);
+        transition: all 0.3s ease-in-out;
+     &:hover{
+        scale: 1.05;
+     }
+        &::before{
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            aspect-ratio: 1 / 1;
+            background: conic-gradient(transparent 0%, transparent 80%, rgb(105, 235, 255) 100%);
+            animation: laser 5s linear infinite;
+        }
+
+        .content{
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgb(19, 237, 219);
+            border-radius: clamp(0.5rem, 1.3vw, 0.9rem);
+
+            .top{
+                width: 100%;
+                height: clamp(5rem, 8vw, 6rem);
+                background-color: rgb(2, 44, 87);
+            }
+
+            .photo{
+                width: clamp(6rem, 12vw, 8rem);
+                aspect-ratio: 1 / 1;
+                margin-top: clamp(-4rem, -6vw, -3rem);
+                border: clamp(0.2rem, 0.5vw, 0.3rem) solid white;
+                border-radius: 50%;
+                background-image: url("../images/channels4_profile.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+            h2{
+                margin: 2vh 0 0 0;
+                font-size: clamp(1.1rem, 2vw, 1.4rem);
+                color: dodgerblue;
+            }
+
+            .job{
+                margin: 1vh 0 3vh 0;
+                font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+            }
+
+            .stats{
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                gap: 2vh 0;
+                margin-bottom: 3vh;
+
+                .stat{
+                    p{
+                        margin: 0;
+                        text-align: center;
+                    }
+
+                    .number{
+                        font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+                    }
+
+                    .label{
+                        font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+                        font-weight: bold;
+                        color: dodgerblue;
+                    }
+                }
+            }
+
+            .buttons{
+                box-sizing: border-box;
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2vh 4%;
+                padding: 0 8% 4vh 8%;
+               
+                button{
+                    flex: 1 1 6rem;
+                    padding: clamp(0.5rem, 1.5vh, 0.8rem) 0;
+                    font-size: clamp(0.9rem, 1.3vw, 1rem);
+                    font-weight: bold;
+                    color: dodgerblue;
+                    background-color: white;
+                    border: thin solid dodgerblue;
+                    border-radius: 0.3rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease-in-out;
+
+                    &:hover{
+                        color: white;
+                        background-image: linear-gradient(darkblue, black);
+                        border-color: darkblue;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes laser{
+    0%{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100%{
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@media screen and (max-width: 600px){
+    .cardpage{
+        padding: 5vh 2vw;
+        height: 50%;
+        .card{
+            margin-top: -15vh;
+            width: clamp(16rem, 90%, 22rem);
+            padding: clamp(0.15rem, 0.4vw, 0.25rem);
+
+            .content{
+                .top{
+                    height: clamp(4rem, 8vw, 5rem);
+                }
+
+                .photo{
+                    width: clamp(5rem, 12vw, 7rem);
+                    margin-top: clamp(-3.5rem, -6vw, -2.5rem);
+                }
+
+                h2{
+                    font-size: clamp(1rem, 2vw, 1.3rem);
+                }
+
+                .job{
+                    font-size: clamp(0.8rem, 1.4vw, 1rem);
+                }
+
+                .stats{
+                    gap: 1.5vh 0;
+
+                    .stat{
+                        .number{
+                            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+                        }
+
+                        .label{
+                            font-size: clamp(0.8rem, 1.4vw, 1rem);
+                        }
+                    }
+                }
+
+                .buttons{
+                    gap: 1.5vh 4%;
+
+                    button{
+                        font-size: clamp(0.8rem, 1.3vw, 0.9rem);
+                    }
+                }
+            }
+        }
+    }
+    
+}

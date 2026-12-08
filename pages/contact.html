@@ -12,7 +12,22 @@
 </head>
 <body>
     
-     <iframe src="./header.html" style="width: 100%; height: 6vh;" frameborder="0"></iframe>
+<header>
+  <div class="logo">
+    <a href="../index.html" target="_top"><img src="../images/c837a6_57738a3226b9436d9bc66b29aced8ccf~mv2.png" alt="logo"></a>
+
+  </div>
+
+  <div class="center">
+       <h1><a href="./shopall.html" target="_top">Shop All</a></h1>
+    <h1><a href="./about.html" target="_top">About</a></h1>
+    <h1><a href="./contact.html" target="_top">Contact</a></h1>
+  </div>
+  <div class="pfp">
+    <a href="./responsive.html" target="_top"><i class="fa-solid fa-bars"></i></a>
+   <a href="./profile.html" target="_top"><i class="fa-solid fa-user"></i></a>
+  </div>
+</header>
 
     
  
@@ -30,8 +45,129 @@
         <button class="button" type="submit">Send message</button>
       </form>
     </div>
+
+    <div class="bookpage">
+    <form class="container" action="#" method="post">
+        <div class="row">
+            <div class="field">
+                <label for="firstname">First name *</label>
+                <input type="text" id="firstname" name="firstname" required>
+            </div>
+            <div class="field">
+                <label for="lastname">Last name *</label>
+                <input type="text" id="lastname" name="lastname" required>
+               
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required>
+            </div>
+            <div class="field">
+                <label for="services">Services</label>
+                <select id="services" name="services" required>
+                    <option value="">Select a service</option>
+                    <option value="one">Service one</option>
+                    <option value="two">Service two</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="calendar">
+            <p class="title">Schedule an appointment</p>
+
+            <div class="month">
+                <button type="button" class="arrow" aria-label="Previous month">&#8249;</button>
+                <p>December 2026</p>
+                <button type="button" class="arrow" aria-label="Next month">&#8250;</button>
+            </div>
+
+            <div class="days">
+                <label class="day">
+                    <input type="radio" name="day" value="6" required>
+                    <span>Sun</span>
+                    <span class="number">6</span>
+                </label>
+                <label class="day">
+                    <input type="radio" name="day" value="7" required>
+                    <span>Mon</span>
+                    <span class="number">7</span>
+                </label>
+                <label class="day dot">
+                    <input type="radio" name="day" value="8" required>
+                    <span>Tue</span>
+                    <span class="number">8</span>
+                </label>
+                <label class="day dot">
+                    <input type="radio" name="day" value="9" required>
+                    <span>Wed</span>
+                    <span class="number">9</span>
+                </label>
+                <label class="day dot">
+                    <input type="radio" name="day" value="10" required>
+                    <span>Thu</span>
+                    <span class="number">10</span>
+                </label>
+                <label class="day dot">
+                    <input type="radio" name="day" value="11" required>
+                    <span>Fri</span>
+                    <span class="number">11</span>
+                </label>
+                <label class="day">
+                    <input type="radio" name="day" value="12" required>
+                    <span>Sat</span>
+                    <span class="number">12</span>
+                </label>
+            </div>
+
+            <div class="info">
+                <p>Time zone: Greenwich Mean Time (GMT)</p>
+                <p>Phone call</p>
+            </div>
+
+            <p class="date">Monday, Dec 7</p>
+
+            <div class="slots">
+                <label class="slot">
+                    <input type="radio" name="slot" value="10:00" required>
+                    <span>10:00 AM - 10:30 AM</span>
+                </label>
+                <label class="slot">
+                    <input type="radio" name="slot" value="10:30" required>
+                    <span>10:30 AM - 11:00 AM</span>
+                </label>
+                <label class="slot">
+                    <input type="radio" name="slot" value="11:00" required>
+                    <span>11:00 AM - 11:30 AM</span>
+                </label>
+                <label class="slot">
+                    <input type="radio" name="slot" value="11:30" required>
+                    <span>11:30 AM - 12:00 PM</span>
+                </label>
+            </div>
+
+            <a href="#" class="more">Show more slots</a>
+        </div>
+
+        <button type="submit" class="submit">Submit</button>
+    </form>
+</div>
   </section>
      
+  
     
     <footer>
      <div class="upper"> <form >
@@ -76,9 +212,9 @@ San Francisco, CA 94158</p>
       <div class="lower">
         <div class="low-links">
 
-          <h5><a href="#">Terms & Conditions</a></h5>
-          <h5><a href="#">Privacy Policy</a></h5>
-          <h5><a href="#">Accessibility Statement</a></h5>
+          <h5><a href="./terms.html">Terms & Conditions</a></h5>
+          <h5><a href="./policy.html">Privacy Policy</a></h5>
+          <h5><a href="./accessibility.html">Accessibility Statement</a></h5>
         </div>
         <div><h5 class="age">© 2035 by Koda Wild. Powered and secured by <a href="https://www.wix.com/?experimentsoff=specs.thunderbolt.viewport_hydration_extended_react_18">Wix</a></h5></div>
       </div> 

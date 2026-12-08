@@ -114,22 +114,231 @@ body {
   background: black;
 }
 
-@media (max-width: 768px) {
-  .contact {
-    padding: 90px 20px 60px;
+.bookpage {
+  margin-top: 5vh;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 100%;
+  padding: 5vh 4vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+  background-color: rgb(20, 22, 20);
+}
+.bookpage::before, .bookpage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  animation: glow 12s ease-in-out infinite;
+}
+.bookpage::before {
+  background: radial-gradient(circle at 15% 20%, rgb(60, 130, 100), transparent 45%);
+}
+.bookpage::after {
+  background: radial-gradient(circle at 85% 75%, rgb(100, 60, 150), transparent 45%);
+  animation-duration: 16s;
+  animation-delay: -6s;
+}
+.bookpage .container {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 60rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vh, 2rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(1.5rem);
+  -webkit-backdrop-filter: blur(1.5rem);
+  border: thin solid rgba(255, 255, 255, 0.3);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+}
+.bookpage .container .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.bookpage .container .row .field {
+  flex: 1 1 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+.bookpage .container .row .field label {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+}
+.bookpage .container .row .field input,
+.bookpage .container .row .field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1vh 0;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  color: white;
+  background-color: transparent;
+  border: none;
+  border-bottom: thin solid white;
+  outline: none;
+}
+.bookpage .container .row .field input:hover,
+.bookpage .container .row .field select:hover {
+  border-bottom-color: grey;
+}
+.bookpage .container .row .field select option {
+  color: black;
+}
+.bookpage .container .calendar {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vh, 1.5rem);
+}
+.bookpage .container .calendar p {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+}
+.bookpage .container .calendar .month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bookpage .container .calendar .month .arrow {
+  padding: 0 2%;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: white;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.bookpage .container .calendar .month .arrow:hover {
+  color: grey;
+}
+.bookpage .container .calendar .days {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1vh 1%;
+}
+.bookpage .container .calendar .days .day {
+  position: relative;
+  flex: 1 1 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vh;
+  padding: 1vh 0;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  color: white;
+  cursor: pointer;
+}
+.bookpage .container .calendar .days .day input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.bookpage .container .calendar .days .day .number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(2rem, 4vw, 2.8rem);
+  height: clamp(2rem, 4vw, 2.8rem);
+}
+.bookpage .container .calendar .days .day:hover {
+  color: grey;
+}
+.bookpage .container .calendar .info {
+  display: flex;
+  flex-direction: column;
+}
+.bookpage .container .calendar .info p {
+  font-size: clamp(0.8rem, 1vw, 1rem);
+}
+.bookpage .container .calendar .slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+}
+.bookpage .container .calendar .slots .slot {
+  position: relative;
+  flex: 1 1 40%;
+  display: flex;
+  cursor: pointer;
+}
+.bookpage .container .calendar .slots .slot input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.bookpage .container .calendar .slots .slot span {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(0.5rem, 1.5vh, 0.8rem) 2%;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  color: white;
+  border: thin solid white;
+}
+.bookpage .container .calendar .slots .slot:hover span {
+  color: grey;
+  border-color: grey;
+}
+.bookpage .container .calendar .more {
+  align-self: flex-start;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  color: white;
+  text-decoration: underline;
+}
+.bookpage .container .calendar .more:hover {
+  color: grey;
+}
+.bookpage .container .submit {
+  width: 100%;
+  padding: clamp(0.7rem, 2vh, 1rem) 0;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  color: white;
+  background-color: transparent;
+  border: thin solid white;
+  border-radius: 100vh;
+  cursor: pointer;
+}
+.bookpage .container .submit:hover {
+  color: grey;
+  border-color: grey;
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0.3;
   }
-  .title {
-    font-size: 48px;
-    margin-bottom: 50px;
+  50% {
+    opacity: 0.8;
   }
-  .text {
-    font-size: 20px;
-    margin-bottom: 50px;
+  100% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookpage::before,
+  .bookpage::after {
+    animation: none;
+    opacity: 0.5;
   }
 }
 @media (max-width: 480px) {
   .contact {
     padding: 70px 15px 40px;
+    min-height: 60vh;
   }
   .title {
     font-size: 36px;
@@ -137,6 +346,7 @@ body {
   }
   .card {
     padding: 20px 16px;
+    margin-bottom: 20px;
   }
   .label {
     font-size: 16px;

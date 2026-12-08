@@ -1,1 +1,95 @@
-/*# sourceMappingURL=header.css.map */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: clamp(5vh, 5vw, 8vh);
+  padding: 0 3%;
+  background-color: rgb(200, 199, 199);
+}
+header .logo {
+  flex: 1;
+  min-width: 0;
+  height: 70%;
+  display: flex;
+  align-items: center;
+}
+header .logo a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+header .logo img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+header .center {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -moz-column-gap: 2vw;
+       column-gap: 2vw;
+}
+header .center h1 {
+  white-space: nowrap;
+}
+header .center h1 a {
+  font-weight: 400;
+  font-family: "Figtree", sans-serif;
+  font-size: 2vw;
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+header .center h1 a:hover {
+  text-decoration: underline;
+  color: #4a3939;
+}
+header .pfp {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  -moz-column-gap: 2vw;
+       column-gap: 2vw;
+}
+header .pfp i {
+  font-size: clamp(1.2rem, 2vw, 2.5rem);
+  color: #000000;
+  cursor: pointer;
+}
+header .pfp .fa-bars {
+  display: none;
+}
+
+@media screen and (max-width: 1000px) {
+  header .center h1 a {
+    font-size: 3vw;
+  }
+}
+@media screen and (max-width: 800px) {
+  header .center {
+    display: none;
+  }
+  header .center h1 a {
+    font-size: 3vw;
+  }
+  header .pfp .fa-bars {
+    display: block;
+  }
+  header .pfp .fa-user {
+    display: none;
+  }
+}/*# sourceMappingURL=header.css.map */
